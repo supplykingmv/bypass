@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Paraphraser - Educational Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-edit"></i> Text Paraphraser</h1>
+            <p class="subtitle">Educational tool for content rewriting and improvement</p>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <div class="input-header">
+                    <h2>Original Text</h2>
+                    <div class="word-count">
+                        <span id="inputWordCount">0 words</span>
+                    </div>
+                </div>
+                <textarea 
+                    id="originalText" 
+                    placeholder="Enter your text here to paraphrase..."
+                    rows="8"
+                ></textarea>
+            </div>
+
+            <div class="controls-section">
+                <div class="paraphrase-options">
+                    <label for="paraphraseLevel">Paraphrase Intensity:</label>
+                    <select id="paraphraseLevel">
+                        <option value="light">Light (minimal changes)</option>
+                        <option value="medium" selected>Medium (balanced)</option>
+                        <option value="heavy">Heavy (extensive changes)</option>
+                        <option value="stealth">Stealth (AI-bypass mode)</option>
+                    </select>
+                </div>
+
+                <div class="paraphrase-options">
+                    <label for="style">Writing Style:</label>
+                    <select id="style">
+                        <option value="formal">Formal</option>
+                        <option value="casual" selected>Casual</option>
+                        <option value="academic">Academic</option>
+                        <option value="creative">Creative</option>
+                        <option value="humanlike">Human-Like (AI-Bypass)</option>
+                    </select>
+                </div>
+
+                <button id="paraphraseBtn" class="paraphrase-btn">
+                    <i class="fas fa-magic"></i>
+                    Paraphrase Text
+                </button>
+            </div>
+
+            <div class="output-section">
+                <div class="output-header">
+                    <h2>Paraphrased Text</h2>
+                    <div class="output-actions">
+                        <span id="outputWordCount">0 words</span>
+                        <button id="copyBtn" class="copy-btn" disabled>
+                            <i class="fas fa-copy"></i>
+                            Copy
+                        </button>
+                        <button id="clearBtn" class="clear-btn">
+                            <i class="fas fa-trash"></i>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+                <textarea 
+                    id="paraphrasedText" 
+                    placeholder="Your paraphrased text will appear here..."
+                    rows="8"
+                    readonly
+                ></textarea>
+            </div>
+
+            <div class="tips-section">
+                <h3><i class="fas fa-lightbulb"></i> Tips for Better Paraphrasing</h3>
+                <ul>
+                    <li>Use synonyms and alternative phrases</li>
+                    <li>Change sentence structure and word order</li>
+                    <li>Maintain the original meaning and context</li>
+                    <li>Vary sentence length and complexity</li>
+                    <li>Use different grammatical structures</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Text Paraphraser - Educational Tool</p>
+            <p class="disclaimer">This tool is for educational purposes only. Always ensure your paraphrased content maintains academic integrity.</p>
+        </footer>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Paraphrasing your text...</p>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Text copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
